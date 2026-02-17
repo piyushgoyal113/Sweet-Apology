@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 450px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #594e50;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 50px; /* Keeps layout stable */
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: relative; /* Starts next to Yes button */
+            z-index: 999;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .emoji {
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="askSection">
+            <div class="emoji">🥺</div>
+            <h1>I'm Sorry Laddu!</h1>
+            <p>I hate that I made you feel this way. I’m truly sorry. <br> <strong>Will you please forgive me?</strong></p>
+            
+            <div class="btn-group">
+                <button id="yesBtn" onclick="forgiven()">Yes</button>
+                <button id="noBtn" onmouseover="runAway()">No</button>
+            </div>
+        </div>
+
+        <div id="successSection" class="hidden">
+            <div class="emoji">💖</div>
+            <h1>My Favorite Human!</h1>
+            <p>Thank you for listening and understanding.I promise to be better from now on.</p>
+        </div>
+    </div>
+
+    <script>
+        function runAway() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Make it absolute/fixed so it can move anywhere
+            noBtn.style.position = 'fixed';
+            
+            // Calculate random position
+            // Subtracting 100 to keep the button from going off-edge
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function forgiven() {
+            document.getElementById('askSection').classList.add('hidden');
+            document.getElementById('successSection').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
